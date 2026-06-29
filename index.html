@@ -1,0 +1,1854 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lab Maya · Teks Laporan Hasil Observasi: Kunang-kunang</title>
+<style>
+:root{
+  --bg-deep:#070b1c;
+  --bg-deep2:#040611;
+  --bg-panel:#0e1430;
+  --bg-panel2:#131b42;
+  --glow:#d7ff4f;
+  --glow-soft:#a9e86b;
+  --moon:#b9b8ff;
+  --ink:#f3f2ea;
+  --muted:#94a0c9;
+  --line:rgba(215,255,79,.20);
+  --danger:#ff6b6b;
+  --good:#7cffb2;
+  --splash-img:url('assets/images/bg-splash.jpg');
+  --font-display:'Iowan Old Style','Palatino Linotype',Palatino,Georgia,'Noto Serif',serif;
+  --font-body:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
+  --font-mono:ui-monospace,'Cascadia Mono','Segoe UI Mono','SFMono-Regular',Consolas,'Liberation Mono',monospace;
+}
+*{box-sizing:border-box;}
+html,body{height:100%;margin:0;}
+body{
+  background:#000;
+  color:var(--ink);
+  font-family:var(--font-body);
+  overflow:hidden;
+  display:flex;align-items:center;justify-content:center;
+  -webkit-tap-highlight-color:transparent;
+}
+button{font-family:inherit;}
+::selection{background:var(--glow);color:#0a0e1f;}
+
+.stage{
+  container-type:inline-size;
+  container-name:lab;
+  position:relative;
+  width:min(100vw,177.78vh);
+  height:min(100vh,56.25vw);
+  background:
+    radial-gradient(ellipse at 20% 0%, rgba(155,140,255,.10), transparent 50%),
+    radial-gradient(ellipse at 80% 100%, rgba(215,255,79,.07), transparent 55%),
+    linear-gradient(160deg,var(--bg-deep),var(--bg-deep2) 75%);
+  border-radius:18px;
+  overflow:hidden;
+  box-shadow:0 40px 90px rgba(0,0,0,.65), inset 0 0 0 1px rgba(255,255,255,.04);
+  display:flex;flex-direction:column;
+  font-size:clamp(12px,1.05cqw,16px);
+}
+.ambient-layer{position:absolute;inset:0;pointer-events:none;z-index:1;}
+.ambient-firefly{
+  position:absolute;width:3px;height:3px;border-radius:50%;
+  background:var(--glow);box-shadow:0 0 6px 1px var(--glow);
+  opacity:.45;filter:blur(.2px);
+  animation:blink 5s ease-in-out infinite, drift 8s ease-in-out infinite;
+}
+
+/* ---------- header ---------- */
+.topbar{
+  position:relative;z-index:3;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:clamp(8px,1cqw,16px) clamp(14px,1.6cqw,26px);
+  border-bottom:1px solid rgba(255,255,255,.06);
+  background:linear-gradient(180deg,rgba(255,255,255,.03),transparent);
+  flex:0 0 auto;
+}
+.brand{display:flex;align-items:center;gap:.7em;}
+.brand-icon{font-size:clamp(1.4rem,2.2cqw,2rem);filter:drop-shadow(0 0 8px rgba(215,255,79,.5));}
+.brand-logo{width:clamp(2.2rem,3.4cqw,3rem);height:clamp(2.2rem,3.4cqw,3rem);object-fit:contain;filter:drop-shadow(0 0 8px rgba(215,255,79,.5));flex-shrink:0;}
+.brand-text h1{
+  margin:0;font-family:var(--font-display);font-weight:600;
+  font-size:clamp(.95rem,1.5cqw,1.3rem);letter-spacing:.2px;color:var(--ink);
+}
+.brand-text p{
+  margin:.15em 0 0;color:var(--muted);font-size:clamp(.65rem,.85cqw,.8rem);
+  font-family:var(--font-mono);
+}
+.topbar-actions{display:flex;align-items:center;gap:.5em;}
+.icon-btn{
+  background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);
+  color:var(--ink);width:2.2em;height:2.2em;border-radius:50%;
+  font-size:1rem;cursor:pointer;display:flex;align-items:center;justify-content:center;
+  transition:.15s;
+}
+.icon-btn:hover{background:rgba(255,255,255,.1);transform:translateY(-1px);}
+.reset-btn{
+  background:linear-gradient(135deg,#3a2740,#2a1f3d);
+  border:1px solid rgba(255,107,107,.35);color:#ffd9d9;
+  padding:.5em 1em;border-radius:999px;cursor:pointer;font-weight:600;
+  font-size:clamp(.7rem,.85cqw,.82rem);display:flex;align-items:center;gap:.4em;
+  transition:.15s;
+}
+.reset-btn:hover{background:linear-gradient(135deg,#4a3050,#352349);transform:translateY(-1px);}
+.reset-btn:active{transform:translateY(0);}
+
+/* ---------- tabs ---------- */
+.tabs{
+  position:relative;z-index:3;
+  display:flex;gap:.4em;
+  padding:.6em clamp(14px,1.6cqw,26px) 0;
+  flex:0 0 auto;
+}
+.tab-btn{
+  background:rgba(255,255,255,.03);
+  border:1px solid rgba(255,255,255,.07);border-bottom:none;
+  color:var(--muted);padding:.6em 1.1em;border-radius:10px 10px 0 0;
+  cursor:pointer;font-size:clamp(.72rem,.95cqw,.88rem);font-weight:600;
+  display:flex;align-items:center;gap:.45em;transition:.15s;
+}
+.tab-btn:hover{color:var(--ink);background:rgba(255,255,255,.06);}
+.tab-btn.active{
+  background:var(--bg-panel);color:var(--glow);
+  border-color:rgba(215,255,79,.3);
+  box-shadow:0 -2px 14px rgba(215,255,79,.08);
+}
+
+/* ---------- content ---------- */
+.content{
+  position:relative;flex:1;z-index:2;
+  background:var(--bg-panel);
+  margin:0 0 0 0;border-top:1px solid rgba(215,255,79,.12);
+  overflow:hidden;
+}
+.panel{
+  position:absolute;inset:0;display:none;
+  overflow-y:auto;
+  padding:clamp(12px,1.6cqw,22px) clamp(16px,2cqw,28px);
+}
+.panel.active{display:block;}
+.panel::-webkit-scrollbar{width:7px;}
+.panel::-webkit-scrollbar-thumb{background:rgba(215,255,79,.22);border-radius:4px;}
+.panel::-webkit-scrollbar-track{background:transparent;}
+
+h2.panel-title{
+  font-family:var(--font-display);font-weight:600;color:var(--ink);
+  font-size:clamp(1.05rem,1.7cqw,1.5rem);margin:0 0 .15em;
+}
+.panel-sub{color:var(--muted);font-size:clamp(.72rem,.85cqw,.85rem);margin:0 0 .9em;}
+.eyebrow{
+  font-family:var(--font-mono);text-transform:uppercase;letter-spacing:.12em;
+  font-size:clamp(.6rem,.7cqw,.7rem);color:var(--glow-soft);margin:0 0 .3em;
+}
+
+/* ===== TEORI ===== */
+.struktur-row{display:grid;grid-template-columns:repeat(3,1fr);gap:.7em;margin-bottom:.8em;}
+.struktur-card{
+  background:var(--bg-panel2);border:1px solid var(--line);border-radius:12px;
+  padding:.8em .9em;cursor:pointer;text-align:left;color:var(--ink);transition:.15s;
+}
+.struktur-card .num{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:1.6em;height:1.6em;border-radius:50%;background:rgba(215,255,79,.12);
+  color:var(--glow);font-family:var(--font-mono);font-size:.72em;font-weight:600;
+  margin-bottom:.45em;
+}
+.struktur-card h3{margin:0 0 .25em;font-family:var(--font-display);font-size:clamp(.82rem,1cqw,.95rem);}
+.struktur-card p{margin:0;color:var(--muted);font-size:clamp(.68rem,.78cqw,.78rem);line-height:1.4;}
+.struktur-card.active-info,.chip.active-info{
+  border-color:var(--glow);box-shadow:0 0 0 2px rgba(215,255,79,.18);background:#161d44;
+}
+
+.chip-group{display:flex;flex-wrap:wrap;gap:.45em;margin-bottom:.6em;}
+.chip{
+  background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);
+  color:var(--ink);padding:.4em .85em;border-radius:999px;cursor:pointer;
+  font-size:clamp(.68rem,.78cqw,.8rem);transition:.15s;
+}
+.chip:hover{background:rgba(255,255,255,.08);}
+
+.contoh-box{
+  background:linear-gradient(135deg,#11183d,#0c1230);
+  border:1px solid rgba(155,140,255,.25);border-radius:12px;
+  padding:.85em 1em;display:flex;gap:.7em;align-items:flex-start;
+}
+.contoh-box .ic{font-size:1.3em;line-height:1;}
+.contoh-box h4{margin:0 0 .25em;color:var(--moon);font-family:var(--font-display);font-size:clamp(.8rem,.95cqw,.92rem);}
+.contoh-box p{margin:0;color:var(--ink);font-size:clamp(.74rem,.85cqw,.86rem);line-height:1.5;}
+
+/* ===== PROSEDUR ===== */
+.prosedur-grid{display:grid;grid-template-columns:1fr 1fr;gap:1em;margin-bottom:.8em;}
+.prosedur-col h3{
+  font-family:var(--font-display);font-weight:600;color:var(--glow-soft);
+  font-size:clamp(.82rem,1cqw,.95rem);margin:0 0 .55em;display:flex;align-items:center;gap:.4em;
+}
+.step-list{display:flex;flex-direction:column;gap:.4em;}
+.step-btn{
+  display:flex;align-items:center;gap:.6em;
+  background:var(--bg-panel2);border:1px solid var(--line);border-radius:10px;
+  padding:.5em .7em;cursor:pointer;color:var(--ink);text-align:left;transition:.15s;
+  font-size:clamp(.72rem,.85cqw,.84rem);
+}
+.step-btn .dot{
+  flex:0 0 auto;width:1.5em;height:1.5em;border-radius:50%;
+  background:rgba(255,255,255,.06);color:var(--muted);
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--font-mono);font-size:.72em;font-weight:600;
+}
+.step-btn:hover{background:#161d44;}
+.step-btn.active{border-color:var(--glow);background:#161d44;}
+.step-btn.active .dot{background:var(--glow);color:#10160a;}
+.prosedur-detail{
+  background:linear-gradient(135deg,#11183d,#0c1230);
+  border:1px solid rgba(155,140,255,.25);border-radius:12px;
+  padding:.85em 1em;font-size:clamp(.74rem,.85cqw,.86rem);line-height:1.5;color:var(--ink);
+  min-height:2.6em;
+}
+
+/* ===== SIMULASI ===== */
+.subtabs{display:flex;gap:.5em;margin-bottom:.7em;}
+.subtab-btn{
+  background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);
+  color:var(--muted);padding:.45em 1em;border-radius:999px;cursor:pointer;
+  font-size:clamp(.72rem,.85cqw,.84rem);font-weight:600;transition:.15s;
+}
+.subtab-btn.active{background:rgba(215,255,79,.12);border-color:var(--glow);color:var(--glow);}
+.subview{display:none;}
+.subview.active{display:block;}
+
+/* === LAB INTERAKTIF LAYOUT === */
+.lab-layout{display:grid;grid-template-columns:1fr 260px;gap:.8em;align-items:start;}
+.lab-left{display:flex;flex-direction:column;gap:.6em;}
+
+/* === SCENE === */
+.obs-scene{
+  position:relative;height:clamp(150px,28cqw,230px);
+  border-radius:14px;overflow:hidden;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(80,90,150,.35), transparent 60%),
+    linear-gradient(180deg,#070a1c 0%, #0a0f26 55%, #0c1322 100%);
+  border:1px solid rgba(255,255,255,.07);
+  transition:background 0.8s ease;
+}
+.moon{
+  position:absolute;top:10%;right:12%;width:clamp(20px,4cqw,34px);height:clamp(20px,4cqw,34px);
+  border-radius:50%;background:radial-gradient(circle at 35% 35%,#fdfdf6,#cfd0e6);
+  box-shadow:0 0 22px 6px rgba(230,232,255,.25);
+  transition: opacity 0.5s;
+}
+.sun{
+  position:absolute;top:10%;right:12%;width:clamp(20px,4cqw,34px);height:clamp(20px,4cqw,34px);
+  border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff9c4,#ffcc02);
+  box-shadow:0 0 28px 10px rgba(255,200,0,.45);
+  display:none; opacity:0; transition:opacity 0.5s;
+}
+.tree-row{position:absolute;bottom:0;left:0;right:0;height:38%;
+  background:linear-gradient(180deg,transparent,rgba(3,5,12,.95) 60%);
+}
+.tree{
+  position:absolute;bottom:0;width:0;height:0;
+  border-left:14px solid transparent;border-right:14px solid transparent;
+  border-bottom:46px solid rgba(4,8,18,.92);
+}
+.grass{position:absolute;bottom:0;left:0;right:0;height:14%;background:rgba(2,4,10,.96);}
+/* Kunang-kunang kini ditangani Canvas (ff-glow & obs-firefly CSS dihapus) */
+.obs-hint{
+  position:absolute;left:10px;bottom:8px;color:rgba(255,255,255,.5);
+  font-family:var(--font-mono);font-size:.65rem;
+}
+/* Stars in the night sky */
+.obs-scene::before{
+  content:'';
+  position:absolute;inset:0;z-index:0;pointer-events:none;
+  background-image:
+    radial-gradient(1px 1px at 8% 12%, rgba(255,255,255,.7) 0%, transparent 100%),
+    radial-gradient(1px 1px at 22% 8%,  rgba(255,255,255,.5) 0%, transparent 100%),
+    radial-gradient(1px 1px at 35% 15%, rgba(255,255,255,.6) 0%, transparent 100%),
+    radial-gradient(1px 1px at 48% 6%,  rgba(255,255,255,.4) 0%, transparent 100%),
+    radial-gradient(1px 1px at 58% 18%, rgba(255,255,255,.7) 0%, transparent 100%),
+    radial-gradient(1px 1px at 70% 9%,  rgba(255,255,255,.5) 0%, transparent 100%),
+    radial-gradient(1px 1px at 15% 28%, rgba(255,255,255,.3) 0%, transparent 100%),
+    radial-gradient(1px 1px at 80% 22%, rgba(255,255,255,.6) 0%, transparent 100%),
+    radial-gradient(1px 1px at 90% 14%, rgba(255,255,255,.4) 0%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 42% 24%, rgba(255,255,255,.5) 0%, transparent 100%),
+    radial-gradient(1px 1px at 63% 30%, rgba(255,255,255,.35) 0%, transparent 100%);
+  animation:star-twinkle 6s ease-in-out infinite alternate;
+  transition: opacity .5s;
+}
+.obs-scene.daytime::before{ opacity:0; }
+@keyframes star-twinkle{
+  0%   { opacity:.6; }
+  50%  { opacity:.9; }
+  100% { opacity:.55; }
+}
+.obs-scene.daytime{
+  background:
+    linear-gradient(180deg,#1a3a6b 0%, #2d5f8f 40%, #1a4a30 70%, #0a2a15 100%);
+}
+/* Fog overlay */
+.fog-layer{
+  position:absolute;inset:0;pointer-events:none;
+  background:rgba(180,200,220,.0);
+  transition:background 0.6s;
+}
+.obs-scene.foggy .fog-layer{background:rgba(180,200,220,.28);}
+/* Water/river element */
+.river{
+  position:absolute;bottom:14%;left:0;right:0;height:8%;
+  background:linear-gradient(to right,rgba(30,80,130,.6),rgba(50,120,180,.4),rgba(30,80,130,.6));
+  opacity:0;transition:opacity 0.6s;
+}
+.obs-scene.has-river .river{opacity:1;}
+/* Pollution overlay */
+.pollution-layer{
+  position:absolute;inset:0;pointer-events:none;
+  background:rgba(80,60,20,.0);
+  transition:background 0.6s;
+}
+.obs-scene.polluted .pollution-layer{background:rgba(80,60,20,.45);}
+
+/* === CONTROL PANEL === */
+.ctrl-panel{
+  background:var(--bg-panel2);border:1px solid var(--line);border-radius:14px;
+  padding:.7em .8em;display:flex;flex-direction:column;gap:.5em;
+}
+.ctrl-section{border-bottom:1px solid rgba(255,255,255,.06);padding-bottom:.5em;margin-bottom:.2em;}
+.ctrl-section:last-child{border-bottom:none;padding-bottom:0;}
+.ctrl-label{
+  font-family:var(--font-mono);font-size:.65rem;text-transform:uppercase;letter-spacing:.06em;
+  color:var(--muted);margin-bottom:.4em;display:flex;align-items:center;gap:.4em;
+}
+.ctrl-label span{font-size:.9em;}
+
+/* Tool picker */
+.tool-grid{display:grid;grid-template-columns:1fr 1fr;gap:.3em;}
+.tool-btn{
+  background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);
+  color:var(--ink);border-radius:8px;padding:.4em .5em;cursor:pointer;
+  font-size:clamp(.65rem,.75cqw,.75rem);font-weight:600;transition:.15s;
+  display:flex;align-items:center;gap:.3em;text-align:left;
+}
+.tool-btn:hover{background:rgba(255,255,255,.1);}
+.tool-btn.active{background:rgba(215,255,79,.12);border-color:var(--glow);color:var(--glow);}
+.tool-btn.equipped{border-color:rgba(124,255,178,.4);color:var(--good);}
+
+/* Sliders */
+.slider-row{display:flex;flex-direction:column;gap:.25em;}
+.slider-header{display:flex;justify-content:space-between;align-items:center;}
+.slider-name{font-size:.72rem;color:var(--ink);}
+.slider-val{font-family:var(--font-mono);font-size:.7rem;color:var(--glow);background:rgba(215,255,79,.1);padding:.1em .4em;border-radius:4px;}
+input[type=range].eco-slider{
+  width:100%;height:4px;border-radius:2px;
+  accent-color:var(--glow);cursor:pointer;background:rgba(255,255,255,.12);
+}
+
+/* Eco badge indicators */
+.eco-indicators{display:flex;gap:.35em;flex-wrap:wrap;}
+.eco-badge{
+  font-size:.62rem;padding:.2em .5em;border-radius:999px;font-weight:700;
+  border:1px solid;transition:all .3s;
+}
+.eco-badge.ok{background:rgba(124,255,178,.1);border-color:rgba(124,255,178,.3);color:var(--good);}
+.eco-badge.warn{background:rgba(255,193,7,.1);border-color:rgba(255,193,7,.4);color:#ffc107;}
+.eco-badge.bad{background:rgba(255,107,107,.1);border-color:rgba(255,107,107,.35);color:var(--danger);}
+
+/* Data log */
+.obs-log{
+  background:var(--bg-panel2);border:1px solid var(--line);border-radius:12px;
+  padding:.6em .8em;font-size:.72rem;color:var(--ink);line-height:1.7;
+  min-height:3.5em;max-height:5em;overflow-y:auto;
+  font-family:var(--font-mono);
+}
+.obs-log::-webkit-scrollbar{width:4px;}
+.obs-log::-webkit-scrollbar-thumb{background:rgba(215,255,79,.15);border-radius:2px;}
+.log-line{display:flex;gap:.5em;align-items:baseline;}
+.log-time{color:var(--glow);opacity:.7;flex-shrink:0;}
+.log-line.warn .log-msg{color:#ffc107;}
+.log-line.good .log-msg{color:var(--good);}
+
+/* Action bar */
+.obs-controls{display:flex;gap:.5em;flex-wrap:wrap;}
+.btn{
+  border:none;border-radius:10px;padding:.55em 1.05em;cursor:pointer;font-weight:600;
+  font-size:clamp(.7rem,.85cqw,.84rem);display:inline-flex;align-items:center;gap:.4em;
+  transition:.15s;
+}
+.btn-primary{background:linear-gradient(135deg,var(--glow),var(--glow-soft));color:#10160a;}
+.btn-primary:hover{filter:brightness(1.07);transform:translateY(-1px);}
+.btn-ghost{background:rgba(255,255,255,.06);color:var(--ink);border:1px solid rgba(255,255,255,.1);}
+.btn-ghost:hover{background:rgba(255,255,255,.1);}
+.btn:disabled{opacity:.4;cursor:not-allowed;transform:none;filter:none;}
+
+/* Catatan data panel */
+.obs-data-compact{
+  background:var(--bg-panel2);border:1px solid var(--line);border-radius:12px;
+  padding:.6em .8em;display:flex;flex-direction:column;gap:.45em;
+}
+.obs-data-compact h3{margin:0;font-family:var(--font-display);font-size:clamp(.78rem,.95cqw,.9rem);color:var(--glow-soft);}
+.obs-result{font-size:clamp(.68rem,.8cqw,.8rem);line-height:1.7;color:var(--ink);min-height:4em;}
+.obs-result b{color:var(--moon);}
+
+/* Firefly tooltip */
+.ff-tooltip{
+  position:absolute;background:rgba(7,11,28,.92);border:1px solid var(--glow);
+  color:var(--ink);font-size:.68rem;border-radius:8px;padding:.3em .6em;
+  pointer-events:none;z-index:10;white-space:nowrap;
+  transform:translate(-50%,-130%);opacity:0;transition:opacity .2s;
+}
+
+/* === STRUCTURE LAB (existing, kept) === */
+.struktur-intro{display:flex;justify-content:space-between;align-items:center;margin-bottom:.6em;gap:.6em;flex-wrap:wrap;}
+.struktur-intro p{margin:0;color:var(--muted);font-size:clamp(.7rem,.8cqw,.82rem);}
+.skor{
+  font-family:var(--font-mono);background:rgba(215,255,79,.12);
+  color:var(--glow);padding:.3em .8em;border-radius:999px;font-size:.78rem;font-weight:600;
+}
+.zones{display:grid;grid-template-columns:repeat(3,1fr);gap:.6em;}
+.zone{
+  background:rgba(255,255,255,.02);border:1.5px dashed var(--line);border-radius:12px;
+  padding:.6em;min-height:clamp(85px,15cqw,130px);display:flex;flex-direction:column;gap:.35em;
+  cursor:pointer;
+}
+.zone-head{font-family:var(--font-display);font-weight:600;font-size:clamp(.7rem,.82cqw,.8rem);color:var(--glow-soft);}
+.zone-body{display:flex;flex-direction:column;gap:.3em;flex:1;}
+@keyframes shakeX{0%,100%{transform:translateX(0);}20%{transform:translateX(-6px);}40%{transform:translateX(6px);}60%{transform:translateX(-4px);}80%{transform:translateX(4px);}}
+.zone.shake{animation:shakeX .4s ease;border-color:var(--danger);}
+
+.card-pool{display:flex;flex-wrap:wrap;gap:.4em;margin-top:.6em;max-height:clamp(60px,11cqw,95px);overflow-y:auto;padding-right:2px;}
+.card-pool::-webkit-scrollbar{width:6px;}
+.card-pool::-webkit-scrollbar-thumb{background:rgba(215,255,79,.2);border-radius:4px;}
+.sentence-card{
+  background:var(--bg-panel2);border:1px solid var(--line);color:var(--ink);
+  padding:.45em .7em;border-radius:8px;font-size:clamp(.65rem,.75cqw,.76rem);
+  line-height:1.3;cursor:pointer;text-align:left;max-width:230px;
+}
+.sentence-card.selected{border-color:var(--glow);box-shadow:0 0 0 2px rgba(215,255,79,.22);}
+.sentence-card.placed{opacity:.55;cursor:default;}
+.struktur-sukses{
+  display:none;margin-top:.6em;background:rgba(124,255,178,.1);border:1px solid rgba(124,255,178,.4);
+  color:var(--good);padding:.6em .9em;border-radius:10px;font-size:clamp(.72rem,.85cqw,.84rem);font-weight:600;
+}
+
+/* ===== LKPD ===== */
+.lkpd-head{display:flex;justify-content:space-between;align-items:flex-start;gap:1em;margin-bottom:.6em;flex-wrap:wrap;}
+.identitas{display:flex;gap:.6em;flex-wrap:wrap;}
+.identitas label{display:flex;flex-direction:column;gap:.25em;font-size:clamp(.65rem,.75cqw,.75rem);color:var(--muted);}
+.identitas input{
+  background:var(--bg-panel2);border:1px solid var(--line);border-radius:8px;color:var(--ink);
+  padding:.4em .6em;font-size:clamp(.72rem,.82cqw,.82rem);width:11em;font-family:inherit;
+}
+.lkpd-actions{display:flex;gap:.5em;}
+.lkpd-petunjuk{
+  background:rgba(155,140,255,.08);border:1px solid rgba(155,140,255,.25);border-radius:10px;
+  padding:.55em .8em;font-size:clamp(.66rem,.78cqw,.78rem);color:var(--moon);margin-bottom:.7em;
+}
+.lkpd-grid{display:grid;grid-template-columns:1fr 1fr;gap:.7em;}
+.lkpd-item label{
+  display:block;font-size:clamp(.7rem,.82cqw,.82rem);color:var(--ink);margin-bottom:.35em;font-weight:600;
+}
+.lkpd-item label span{color:var(--glow-soft);font-family:var(--font-mono);margin-right:.3em;}
+.lkpd-item textarea{
+  width:100%;resize:none;background:var(--bg-panel2);border:1px solid var(--line);
+  border-radius:10px;color:var(--ink);padding:.55em .7em;font-family:inherit;
+  font-size:clamp(.68rem,.8cqw,.8rem);line-height:1.45;height:clamp(58px,11cqw,90px);
+}
+.lkpd-item textarea:focus,.identitas input:focus,.sentence-card:focus-visible,.btn:focus-visible,.tab-btn:focus-visible{
+  outline:2px solid var(--glow);outline-offset:1px;
+}
+
+/* ===== PENGEMBANG ===== */
+.dev-wrap{display:flex;gap:1.2em;align-items:center;height:100%;min-height:clamp(220px,35cqw,330px);}
+.dev-avatar{
+  flex:0 0 auto;width:clamp(88px,11.5cqw,140px);aspect-ratio:4/5;
+  border-radius:14px;overflow:hidden;
+  background:linear-gradient(135deg,var(--glow),#8e7bff);
+  padding:3px;
+  box-shadow:0 0 0 6px rgba(215,255,79,.08),0 0 30px rgba(155,140,255,.25);
+}
+.dev-avatar img{
+  width:100%;height:100%;display:block;object-fit:cover;object-position:50% 22%;
+  border-radius:11px;background:#fff;
+}
+.dev-info h2{margin:0 0 .15em;font-family:var(--font-display);font-size:clamp(1.05rem,1.7cqw,1.5rem);}
+.dev-info .role{color:var(--glow-soft);font-size:clamp(.72rem,.85cqw,.85rem);margin:0 0 .8em;font-weight:600;}
+.dev-meta{display:grid;grid-template-columns:auto 1fr;gap:.35em 1em;font-size:clamp(.72rem,.85cqw,.85rem);}
+.dev-meta dt{color:var(--muted);font-family:var(--font-mono);font-size:.85em;}
+.dev-meta dd{margin:0;color:var(--ink);}
+.dev-note{
+  margin-top:.9em;padding:.7em .9em;border-radius:10px;
+  background:linear-gradient(135deg,#11183d,#0c1230);border:1px solid rgba(155,140,255,.25);
+  color:var(--ink);font-size:clamp(.68rem,.82cqw,.82rem);line-height:1.55;max-width:34em;
+}
+
+
+/* ===== SPLASH SCREEN ===== */
+.splash{
+  position:absolute;inset:0;z-index:50;
+  display:flex;flex-direction:column;align-items:center;justify-content:flex-end;
+  background-image:
+    linear-gradient(180deg, rgba(4,6,14,.35) 0%, rgba(4,6,14,.55) 55%, rgba(3,4,10,.92) 100%),
+    var(--splash-img);
+  background-size:cover;background-position:center;
+  text-align:center;padding:clamp(18px,3cqw,40px);
+  transition:opacity .7s ease, visibility .7s ease;
+}
+.splash.hide{opacity:0;visibility:hidden;pointer-events:none;}
+.splash-top{margin-top:auto;margin-bottom:1em;}
+.splash-eyebrow{
+  font-family:var(--font-mono);letter-spacing:.18em;text-transform:uppercase;
+  font-size:clamp(.6rem,.75cqw,.75rem);color:var(--glow-soft);
+  background:rgba(8,12,24,.45);border:1px solid rgba(215,255,79,.3);
+  padding:.4em .9em;border-radius:999px;display:inline-block;
+  backdrop-filter:blur(2px);
+}
+.splash-title{
+  font-family:var(--font-display);font-weight:700;color:#fff;
+  font-size:clamp(1.3rem,3.4cqw,2.6rem);line-height:1.15;margin:.45em 0 .15em;
+  text-shadow:0 4px 30px rgba(0,0,0,.6);
+}
+.splash-sub{
+  color:#dfe3f4;font-size:clamp(.78rem,1cqw,1rem);max-width:32em;margin:0 auto 1.3em;
+  text-shadow:0 2px 14px rgba(0,0,0,.7);
+}
+.splash-meta{
+  font-family:var(--font-mono);color:rgba(255,255,255,.6);font-size:clamp(.6rem,.72cqw,.72rem);
+  margin-bottom:1.4em;
+}
+.loader-wrap{width:min(80%,360px);margin:0 auto 1.1em;}
+.loader-track{
+  width:100%;height:8px;border-radius:999px;background:rgba(255,255,255,.14);
+  overflow:hidden;border:1px solid rgba(255,255,255,.12);
+}
+.loader-fill{
+  height:100%;width:0%;border-radius:999px;
+  background:linear-gradient(90deg,var(--glow-soft),var(--glow));
+  box-shadow:0 0 10px rgba(215,255,79,.6);
+  transition:width .18s ease-out;
+}
+.loader-text{
+  font-family:var(--font-mono);font-size:clamp(.62rem,.75cqw,.75rem);
+  color:rgba(255,255,255,.75);margin-top:.5em;letter-spacing:.04em;
+}
+.start-btn{
+  background:linear-gradient(135deg,var(--glow),var(--glow-soft));
+  color:#10160a;border:none;border-radius:999px;
+  padding:.85em 2.1em;font-weight:700;font-size:clamp(.85rem,1.1cqw,1.05rem);
+  cursor:pointer;display:inline-flex;align-items:center;gap:.5em;
+  box-shadow:0 8px 28px rgba(215,255,79,.35);
+  opacity:0;transform:translateY(10px);
+  transition:opacity .5s ease, transform .5s ease, filter .15s ease;
+  margin-bottom:clamp(1.4em,4cqw,2.4em);
+}
+.start-btn.ready{opacity:1;transform:translateY(0);}
+.start-btn:hover{filter:brightness(1.08);}
+.start-btn:active{transform:translateY(1px);}
+@keyframes pulseGlow{0%,100%{box-shadow:0 8px 28px rgba(215,255,79,.35);}50%{box-shadow:0 8px 38px rgba(215,255,79,.55);}}
+.start-btn.ready{animation:pulseGlow 2.4s ease-in-out infinite;}
+
+/* keyframes */
+@keyframes blink{0%,100%{opacity:.15;}50%{opacity:1;}}
+@keyframes drift{0%{transform:translate(0,0);}50%{transform:translate(var(--dx,12px),var(--dy,-8px));}100%{transform:translate(0,0);}}
+
+@media (prefers-reduced-motion:reduce){
+  .obs-firefly,.ambient-firefly{animation:none !important;opacity:.6;}
+}
+</style>
+</head>
+<body>
+
+<div class="stage" id="stage">
+  <div class="splash" id="splash">
+    <div class="splash-top">
+      <span class="splash-eyebrow">Lab Maya &middot; Fase E</span>
+      <h1 class="splash-title">Teks Laporan Hasil Observasi<br>Kunang-kunang</h1>
+      <p class="splash-sub">Susuri tepi sungai pada malam hari, amati kelap-kelip kunang-kunang, dan susun laporan hasil observasimu sendiri.</p>
+    </div>
+    <div class="loader-wrap">
+      <div class="loader-track"><div class="loader-fill" id="loaderFill"></div></div>
+      <div class="loader-text" id="loaderText">Memuat laboratorium... 0%</div>
+    </div>
+    <button class="start-btn" id="startLabBtn" disabled>🔦 Mulai Pengamatan</button>
+  </div>
+
+  <div class="ambient-layer" id="ambientLayer"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <img class="brand-logo" src="assets/images/logo.png" alt="Logo Kunang-kunang">
+      <div class="brand-text">
+        <h1>Lab Maya — Teks Laporan Hasil Observasi</h1>
+        <p>Objek pengamatan: Kunang-kunang (Lampyridae) · Fase E</p>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <button class="icon-btn" id="soundToggle" title="Aktif/nonaktifkan suara">🔊</button>
+      <button class="icon-btn" id="fsToggle" title="Layar penuh">⛶</button>
+      <button class="reset-btn" id="resetAll" title="Reset seluruh lab">↺ Reset</button>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button class="tab-btn active" data-tab="teori">📖 Teori</button>
+    <button class="tab-btn" data-tab="prosedur">🧭 Prosedur</button>
+    <button class="tab-btn" data-tab="simulasi">🌌 Simulasi</button>
+    <button class="tab-btn" data-tab="lkpd">📝 LKPD</button>
+    <button class="tab-btn" data-tab="refleksi">💭 Refleksi</button>
+    <button class="tab-btn" data-tab="pengembang">👤 Pengembang</button>
+  </nav>
+
+  <main class="content">
+
+    <!-- ===== TEORI ===== -->
+    <section id="teori" class="panel active">
+      <p class="eyebrow">Materi · Catatan Lapangan</p>
+      <h2 class="panel-title">Mengenal Teks Laporan Hasil Observasi (LHO)</h2>
+      <p class="panel-sub">Teks LHO adalah teks yang menyajikan informasi tentang suatu objek (benda, tumbuhan, hewan, atau peristiwa) secara apa adanya, berdasarkan hasil pengamatan, dan disusun secara sistematis. Klik kartu struktur atau ciri kebahasaan di bawah untuk melihat contohnya pada teks tentang kunang-kunang.</p>
+
+      <div class="struktur-row">
+        <div class="struktur-card" data-info="pu">
+          <span class="num">1</span>
+          <h3>Pernyataan Umum / Klasifikasi</h3>
+          <p>Definisi dan klasifikasi umum objek yang diamati.</p>
+        </div>
+        <div class="struktur-card" data-info="db">
+          <span class="num">2</span>
+          <h3>Deskripsi Bagian</h3>
+          <p>Ciri fisik, perilaku, dan bagian objek secara rinci.</p>
+        </div>
+        <div class="struktur-card" data-info="dm">
+          <span class="num">3</span>
+          <h3>Deskripsi Manfaat / Simpulan</h3>
+          <p>Manfaat, fungsi, atau simpulan terkait objek.</p>
+        </div>
+      </div>
+
+      <p class="eyebrow" style="margin-top:.4em">Ciri Kebahasaan</p>
+      <div class="chip-group">
+        <button class="chip" data-info="def">Kalimat definisi</button>
+        <button class="chip" data-info="klas">Kata kerja relasional</button>
+        <button class="chip" data-info="konj">Konjungsi</button>
+        <button class="chip" data-info="istilah">Istilah ilmiah</button>
+        <button class="chip" data-info="kompleks">Kalimat kompleks</button>
+      </div>
+
+      <div class="contoh-box">
+        <span class="ic">💡</span>
+        <div>
+          <h4 id="contohTitle">Pilih salah satu kartu struktur atau ciri kebahasaan</h4>
+          <p id="contohText">Klik salah satu kartu struktur teks atau chip ciri kebahasaan di atas untuk melihat penjelasan dan contoh kalimatnya pada teks tentang kunang-kunang.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== PROSEDUR ===== -->
+    <section id="prosedur" class="panel">
+      <p class="eyebrow">Langkah Kerja</p>
+      <h2 class="panel-title">Prosedur Menyusun Teks LHO tentang Kunang-kunang</h2>
+      <p class="panel-sub">Klik nomor langkah pada salah satu tahap untuk membaca penjelasannya.</p>
+
+      <div class="prosedur-grid">
+        <div class="prosedur-col">
+          <h3>🔦 Tahap 1 — Observasi Lapangan</h3>
+          <div class="step-list">
+            <button class="step-btn" data-step="o1"><span class="dot">1</span> Persiapan alat &amp; waktu</button>
+            <button class="step-btn" data-step="o2"><span class="dot">2</span> Pengamatan awal &amp; kondisi lingkungan</button>
+            <button class="step-btn" data-step="o3"><span class="dot">3</span> Pencatatan data kuantitatif</button>
+            <button class="step-btn" data-step="o4"><span class="dot">4</span> Dokumentasi habitat</button>
+          </div>
+        </div>
+        <div class="prosedur-col">
+          <h3>✍️ Tahap 2 — Penulisan Laporan</h3>
+          <div class="step-list">
+            <button class="step-btn" data-step="p1"><span class="dot">1</span> Klasifikasi data ke struktur teks</button>
+            <button class="step-btn" data-step="p2"><span class="dot">2</span> Menulis Pernyataan Umum</button>
+            <button class="step-btn" data-step="p3"><span class="dot">3</span> Menulis Deskripsi Bagian</button>
+            <button class="step-btn" data-step="p4"><span class="dot">4</span> Menulis Deskripsi Manfaat/Simpulan</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="prosedur-detail" id="prosedurDetail">Klik salah satu nomor langkah di atas untuk melihat penjelasannya.</div>
+    </section>
+
+    <!-- ===== SIMULASI ===== -->
+    <section id="simulasi" class="panel">
+      <p class="eyebrow">Laboratorium Maya</p>
+      <h2 class="panel-title">Simulasi Pengamatan &amp; Latihan Struktur Teks</h2>
+
+      <div class="subtabs">
+        <button class="subtab-btn active" data-sub="subObs">🔦 Pengamatan Virtual</button>
+        <button class="subtab-btn" data-sub="subStruktur">📝 Latihan Struktur Teks</button>
+      </div>
+
+      <!-- ===== SUB: PENGAMATAN VIRTUAL (INTERACTIVE) ===== -->
+      <div id="subObs" class="subview active">
+        <div class="lab-layout">
+
+          <!-- LEFT: scene + log + action -->
+          <div class="lab-left">
+            <!-- Scene -->
+            <div class="obs-scene" id="obsScene">
+              <div class="moon" id="moonEl"></div>
+              <div class="sun" id="sunEl"></div>
+              <div class="river" id="riverEl"></div>
+              <div class="fog-layer" id="fogEl"></div>
+              <div class="pollution-layer" id="pollEl"></div>
+              <div class="tree-row">
+                <div class="tree" style="left:6%"></div>
+                <div class="tree" style="left:20%"></div>
+                <div class="tree" style="left:72%"></div>
+                <div class="tree" style="left:88%"></div>
+              </div>
+              <div class="grass"></div>
+              <span class="obs-hint" id="obsHint">Pilih lokasi &amp; alat, lalu mulai pengamatan</span>
+              <div class="ff-tooltip" id="ffTooltip"></div>
+              <canvas id="ffCanvas" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:5;border-radius:14px;"></canvas>
+            </div>
+
+            <!-- Live log -->
+            <div class="obs-log" id="obsLog">
+              <div class="log-line"><span class="log-time">[–]</span><span class="log-msg">Lab siap. Atur kondisi ekosistem di panel kanan, lalu klik ▶ Mulai.</span></div>
+            </div>
+
+            <!-- Actions -->
+            <div class="obs-controls">
+              <button class="btn btn-primary" id="startObs">▶ Mulai Pengamatan</button>
+              <button class="btn btn-ghost" id="catatBtn" disabled>📋 Catat Data</button>
+              <button class="btn btn-ghost" id="resetObsBtn">↺ Reset Lab</button>
+            </div>
+
+            <!-- Data result -->
+            <div class="obs-data-compact" id="obsDataWrap" style="display:none">
+              <h3>📋 Catatan Lapangan</h3>
+              <div class="obs-result" id="obsResult"></div>
+              <button class="btn btn-ghost" id="useInLkpd">➡️ Gunakan di LKPD</button>
+            </div>
+          </div>
+
+          <!-- RIGHT: control panel -->
+          <div class="ctrl-panel">
+
+            <!-- 1. Pilih Lokasi -->
+            <div class="ctrl-section">
+              <div class="ctrl-label">📍 <span>Lokasi Pengamatan</span></div>
+              <div class="tool-grid">
+                <button class="tool-btn active" data-loc="sungai" onclick="setLokasi(this)">🌿 Tepi Sungai</button>
+                <button class="tool-btn" data-loc="sawah" onclick="setLokasi(this)">🌾 Tepi Sawah</button>
+                <button class="tool-btn" data-loc="hutan" onclick="setLokasi(this)">🌲 Tepi Hutan</button>
+                <button class="tool-btn" data-loc="kota" onclick="setLokasi(this)">🏙️ Pinggir Kota</button>
+              </div>
+            </div>
+
+            <!-- 2. Pilih Alat -->
+            <div class="ctrl-section">
+              <div class="ctrl-label">🧰 <span>Pilih Alat (maks. 4)</span></div>
+              <div class="tool-grid">
+                <button class="tool-btn" data-tool="senter" onclick="toggleAlat(this)">🔦 Senter</button>
+                <button class="tool-btn" data-tool="kaca" onclick="toggleAlat(this)">🔍 Kaca Pembesar</button>
+                <button class="tool-btn" data-tool="catat" onclick="toggleAlat(this)">📓 Buku Catatan</button>
+                <button class="tool-btn" data-tool="kamera" onclick="toggleAlat(this)">📷 Kamera</button>
+                <button class="tool-btn" data-tool="stopwatch" onclick="toggleAlat(this)">⏱️ Stopwatch</button>
+                <button class="tool-btn" data-tool="termometer" onclick="toggleAlat(this)">🌡️ Termometer</button>
+              </div>
+            </div>
+
+            <!-- 3. Suhu -->
+            <div class="ctrl-section">
+              <div class="ctrl-label">🌡️ <span>Suhu Lingkungan</span></div>
+              <div class="slider-row">
+                <div class="slider-header">
+                  <span class="slider-name">Temperatur</span>
+                  <span class="slider-val" id="suhuVal">24°C</span>
+                </div>
+                <input type="range" class="eco-slider" id="suhuSlider" min="10" max="40" value="24" oninput="updateSuhu(this)">
+              </div>
+            </div>
+
+            <!-- 4. Cahaya -->
+            <div class="ctrl-section">
+              <div class="ctrl-label">💡 <span>Intensitas Cahaya</span></div>
+              <div class="slider-row">
+                <div class="slider-header">
+                  <span class="slider-name">Kegelapan malam</span>
+                  <span class="slider-val" id="cahayaVal">Gelap ●●●●</span>
+                </div>
+                <input type="range" class="eco-slider" id="cahayaSlider" min="0" max="100" value="10" oninput="updateCahaya(this)">
+              </div>
+            </div>
+
+            <!-- 5. Ekosistem -->
+            <div class="ctrl-section">
+              <div class="ctrl-label">🌍 <span>Pengendali Ekosistem</span></div>
+              <div class="slider-row">
+                <div class="slider-header">
+                  <span class="slider-name">Kualitas air</span>
+                  <span class="slider-val" id="airVal">Bersih</span>
+                </div>
+                <input type="range" class="eco-slider" id="airSlider" min="0" max="100" value="85" oninput="updateEko()">
+              </div>
+              <div class="slider-row" style="margin-top:.4em">
+                <div class="slider-header">
+                  <span class="slider-name">Polusi cahaya</span>
+                  <span class="slider-val" id="polusiVal">Rendah</span>
+                </div>
+                <input type="range" class="eco-slider" id="polusiSlider" min="0" max="100" value="10" oninput="updateEko()">
+              </div>
+              <div class="slider-row" style="margin-top:.4em">
+                <div class="slider-header">
+                  <span class="slider-name">Kepadatan vegetasi</span>
+                  <span class="slider-val" id="vegetasiVal">Lebat</span>
+                </div>
+                <input type="range" class="eco-slider" id="vegetasiSlider" min="0" max="100" value="75" oninput="updateEko()">
+              </div>
+            </div>
+
+            <!-- Eco status -->
+            <div>
+              <div class="ctrl-label">📊 <span>Status Ekosistem</span></div>
+              <div class="eco-indicators" id="ecoIndicators">
+                <span class="eco-badge ok" id="eco-air">💧 Air OK</span>
+                <span class="eco-badge ok" id="eco-polusi">💡 Gelap OK</span>
+                <span class="eco-badge ok" id="eco-veg">🌿 Vegetasi OK</span>
+                <span class="eco-badge ok" id="eco-suhu">🌡️ Suhu OK</span>
+              </div>
+            </div>
+
+          </div><!-- /ctrl-panel -->
+        </div><!-- /lab-layout -->
+      </div><!-- /subObs -->
+
+      <!-- ===== SUB: LATIHAN STRUKTUR TEKS ===== -->
+      <div id="subStruktur" class="subview">
+        <div class="struktur-intro">
+          <p>Klik salah satu kalimat, lalu klik kolom struktur yang sesuai untuk menempatkannya.</p>
+          <span class="skor" id="skorStruktur">Skor: 0/6</span>
+        </div>
+        <div class="zones">
+          <div class="zone" data-cat="pu">
+            <div class="zone-head">1. Pernyataan Umum</div>
+            <div class="zone-body"></div>
+          </div>
+          <div class="zone" data-cat="db">
+            <div class="zone-head">2. Deskripsi Bagian</div>
+            <div class="zone-body"></div>
+          </div>
+          <div class="zone" data-cat="dm">
+            <div class="zone-head">3. Deskripsi Manfaat</div>
+            <div class="zone-body"></div>
+          </div>
+        </div>
+        <div class="card-pool" id="cardPool"></div>
+        <div style="display:flex;align-items:center;gap:.6em;margin-top:.5em;">
+          <button class="btn btn-ghost" id="shuffleStruktur">🔁 Acak Ulang Latihan</button>
+        </div>
+        <div class="struktur-sukses" id="strukturSukses">🎉 Hebat! Kamu berhasil mengelompokkan seluruh kalimat sesuai struktur teks LHO.</div>
+      </div>
+    </section>
+
+    <!-- ===== LKPD ===== -->
+    <section id="lkpd" class="panel">
+      <div class="lkpd-head">
+        <div>
+          <p class="eyebrow">Lembar Kerja Peserta Didik</p>
+          <h2 class="panel-title" style="margin-bottom:.2em">LKPD — Teks LHO Kunang-kunang</h2>
+        </div>
+        <div class="identitas">
+          <label>Nama <input type="text" class="lkpd-input" id="lkpd-nama" placeholder="Nama siswa"></label>
+          <label>Kelas <input type="text" class="lkpd-input" id="lkpd-kelas" placeholder="Kelas / No. absen"></label>
+        </div>
+      </div>
+      <div class="lkpd-petunjuk">📌 Petunjuk: Kerjakan seluruh pertanyaan berdasarkan materi pada tab <b>Teori</b> dan hasil kegiatan pada tab <b>Simulasi</b>.</div>
+
+      <div class="lkpd-grid">
+        <div class="lkpd-item">
+          <label><span>1.</span>Tuliskan hasil pengamatan virtual kunang-kunang (jumlah, waktu aktif, pola kedipan).</label>
+          <textarea class="lkpd-input" id="lkpd-q1" placeholder="Tulis jawabanmu di sini, atau klik 'Gunakan data ini di LKPD' pada tab Simulasi."></textarea>
+        </div>
+        <div class="lkpd-item">
+          <label><span>2.</span>Jelaskan tiga bagian struktur teks LHO beserta cirinya masing-masing.</label>
+          <textarea class="lkpd-input" id="lkpd-q2" placeholder="Tulis jawabanmu di sini..."></textarea>
+        </div>
+        <div class="lkpd-item">
+          <label><span>3.</span>Buatlah satu kalimat definisi tentang kunang-kunang sesuai kaidah kebahasaan teks LHO.</label>
+          <textarea class="lkpd-input" id="lkpd-q3" placeholder="Tulis jawabanmu di sini..."></textarea>
+        </div>
+        <div class="lkpd-item">
+          <label><span>4.</span>Susunlah teks laporan hasil observasi singkat (3 paragraf) tentang kunang-kunang.</label>
+          <textarea class="lkpd-input" id="lkpd-q4" placeholder="Tulis jawabanmu di sini..."></textarea>
+        </div>
+      </div>
+
+      <div class="lkpd-actions" style="margin-top:.8em;">
+        <button class="btn btn-primary" id="printLkpd">🖨️ Cetak LKPD</button>
+        <button class="btn btn-ghost" id="resetLkpd">♻️ Reset LKPD</button>
+      </div>
+    </section>
+
+    <!-- ===== REFLEKSI ===== -->
+    <section id="refleksi" class="panel">
+      <p class="eyebrow">Jurnal Refleksi Belajar</p>
+      <h2 class="panel-title">Refleksi Pembelajaran — Teks LHO Kunang-kunang</h2>
+      <p class="panel-sub">Isi pertanyaan refleksi berikut secara jujur setelah kamu menyelesaikan seluruh kegiatan. Refleksi membantu kamu memahami proses belajarmu sendiri.</p>
+
+      <div class="lkpd-petunjuk">🌟 <b>Petunjuk:</b> Jawab setiap pertanyaan dengan kalimatmu sendiri. Tidak ada jawaban benar atau salah — yang penting jujur dan bermakna.</div>
+
+      <div class="lkpd-grid" style="margin-bottom:.8em">
+        <div class="lkpd-item">
+          <label><span>1.</span>Apa hal <b>paling menarik</b> yang kamu pelajari tentang kunang-kunang atau teks LHO hari ini? Mengapa hal itu menarik bagimu?</label>
+          <textarea class="lkpd-input rfx-input" id="rfx-q1" rows="3" placeholder="Tulis jawabanmu di sini..."></textarea>
+        </div>
+        <div class="lkpd-item">
+          <label><span>2.</span>Bagian mana yang menurut kamu <b>paling sulit</b> dipahami? Apa yang sudah kamu coba lakukan untuk mengatasinya?</label>
+          <textarea class="lkpd-input rfx-input" id="rfx-q2" rows="3" placeholder="Tulis jawabanmu di sini..."></textarea>
+        </div>
+        <div class="lkpd-item">
+          <label><span>3.</span>Setelah melakukan simulasi pengamatan virtual, apa <b>perbedaan</b> yang kamu rasakan dibanding hanya membaca materi biasa?</label>
+          <textarea class="lkpd-input rfx-input" id="rfx-q3" rows="3" placeholder="Tulis jawabanmu di sini..."></textarea>
+        </div>
+        <div class="lkpd-item">
+          <label><span>4.</span>Sebutkan <b>satu hal baru</b> yang ingin kamu eksplorasi lebih lanjut tentang kunang-kunang atau laporan observasi. Mengapa?</label>
+          <textarea class="lkpd-input rfx-input" id="rfx-q4" rows="3" placeholder="Tulis jawabanmu di sini..."></textarea>
+        </div>
+        <div class="lkpd-item">
+          <label><span>5.</span>Bagaimana <b>perasaanmu</b> selama menggunakan lab maya ini? Apa yang ingin kamu sampaikan kepada gurumu tentang media ini?</label>
+          <textarea class="lkpd-input rfx-input" id="rfx-q5" rows="3" placeholder="Tulis jawabanmu di sini..."></textarea>
+        </div>
+        <div class="lkpd-item">
+          <label><span>6.</span>Nilai berapa (1–10) yang kamu berikan untuk <b>pemahamanmu</b> tentang teks LHO setelah kegiatan ini? Jelaskan alasannya.</label>
+          <textarea class="lkpd-input rfx-input" id="rfx-q6" rows="3" placeholder="Contoh: Saya memberi nilai 8 karena sudah paham struktur teks, namun masih perlu latihan menulis kalimat kompleks."></textarea>
+        </div>
+      </div>
+
+      <div class="contoh-box" id="rfxFeedback" style="display:none;margin-bottom:.8em">
+        <span class="ic">✨</span>
+        <div>
+          <h4>Terima kasih atas refleksimu!</h4>
+          <p id="rfxFeedbackText"></p>
+        </div>
+      </div>
+
+      <div style="display:flex;gap:.5em;flex-wrap:wrap">
+        <button class="btn btn-primary" id="submitRfx">✔ Simpan Refleksi</button>
+        <button class="btn btn-ghost" id="resetRfx">↺ Reset Refleksi</button>
+      </div>
+    </section>
+
+    <!-- ===== PENGEMBANG ===== -->
+    <section id="pengembang" class="panel">
+      <p class="eyebrow">Tentang Media</p>
+      <h2 class="panel-title" style="margin-bottom:.6em">Profil Pengembang</h2>
+      <div class="dev-wrap">
+        <div class="dev-avatar"><img src="assets/images/avatar.jpg" alt="Foto profil Ai Umay Nurjanah, S.Pd., M.M.Pd."></div>
+        <div class="dev-info">
+          <h2>Ai Umay Nurjanah, S.Pd., M.M.Pd.</h2>
+          <p class="role">Pengembang Lab Maya — Teks Laporan Hasil Observasi</p>
+          <dl class="dev-meta">
+            <dt>Unit Kerja</dt><dd>SMAN 1 Sukaraja, Kab. Sukabumi</dd>
+            <dt>Mata Pelajaran</dt><dd>Bahasa Indonesia</dd>
+            <dt>Jenjang / Fase</dt><dd>SMA · Fase E (Kelas X)</dd>
+            <dt>Topik Media</dt><dd>Teks Laporan Hasil Observasi — Kunang-kunang</dd>
+          </dl>
+          <div class="dev-note">Media ini dikembangkan sebagai laboratorium maya interaktif untuk membantu peserta didik memahami struktur dan kaidah kebahasaan teks laporan hasil observasi melalui simulasi pengamatan kunang-kunang secara kontekstual dan menyenangkan.</div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<script>
+/* ===================== SOUND ENGINE ===================== */
+const soundState = { on:true, ctx:null };
+function actx(){ if(!soundState.ctx){ soundState.ctx = new (window.AudioContext||window.webkitAudioContext)(); } return soundState.ctx; }
+function tone(freq,dur=0.15,type='sine',vol=0.07,delay=0){
+  if(!soundState.on) return;
+  const ac = actx();
+  const t0 = ac.currentTime + delay;
+  const osc = ac.createOscillator();
+  const gain = ac.createGain();
+  osc.type = type; osc.frequency.setValueAtTime(freq,t0);
+  gain.gain.setValueAtTime(0,t0);
+  gain.gain.linearRampToValueAtTime(vol,t0+0.012);
+  gain.gain.exponentialRampToValueAtTime(0.001,t0+dur);
+  osc.connect(gain).connect(ac.destination);
+  osc.start(t0); osc.stop(t0+dur+0.03);
+}
+function sfx(name){
+  if(!soundState.on) return;
+  switch(name){
+    case 'click': tone(520,0.08,'square',0.05); break;
+    case 'tab': tone(660,0.09,'sine',0.06); break;
+    case 'correct': tone(660,0.12,'sine',0.07); tone(880,0.16,'sine',0.07,0.1); break;
+    case 'wrong': tone(180,0.25,'sawtooth',0.06); break;
+    case 'start': tone(440,0.15,'sine',0.06); tone(660,0.18,'sine',0.05,0.12); break;
+    case 'stop': tone(300,0.15,'sine',0.05); break;
+    case 'data': tone(740,0.1,'triangle',0.06); tone(990,0.12,'triangle',0.06,0.08); break;
+    case 'reset': tone(500,0.1,'sine',0.05); tone(350,0.12,'sine',0.05,0.1); tone(250,0.15,'sine',0.05,0.2); break;
+    case 'success': tone(523,0.12,'sine',0.07); tone(659,0.12,'sine',0.07,0.12); tone(784,0.18,'sine',0.07,0.24); break;
+  }
+}
+document.getElementById('soundToggle').addEventListener('click', (e)=>{
+  soundState.on = !soundState.on;
+  e.currentTarget.textContent = soundState.on ? '🔊' : '🔇';
+  if(soundState.on) sfx('click');
+});
+document.getElementById('fsToggle').addEventListener('click', ()=>{
+  sfx('click');
+  if(!document.fullscreenElement){ document.documentElement.requestFullscreen?.(); }
+  else { document.exitFullscreen?.(); }
+});
+
+/* ===================== SPLASH SCREEN: loading + start ===================== */
+(function(){
+  const fill = document.getElementById('loaderFill');
+  const text = document.getElementById('loaderText');
+  const startBtn = document.getElementById('startLabBtn');
+  const splash = document.getElementById('splash');
+  let pct = 0;
+  const steps = [
+    'Menyiapkan lokasi pengamatan...',
+    'Menata pepohonan & semak...',
+    'Mengundang kunang-kunang...',
+    'Menyusun materi & LKPD...',
+    'Laboratorium siap!'
+  ];
+  function tick(){
+    pct += 4 + Math.random()*9;
+    if(pct >= 100){ pct = 100; }
+    fill.style.width = pct + '%';
+    const stepIdx = Math.min(steps.length-1, Math.floor((pct/100) * steps.length));
+    text.textContent = steps[stepIdx] + ' ' + Math.floor(pct) + '%';
+    if(pct < 100){
+      setTimeout(tick, 140 + Math.random()*180);
+    } else {
+      startBtn.disabled = false;
+      startBtn.classList.add('ready');
+    }
+  }
+  setTimeout(tick, 300);
+
+  function nightAmbience(){
+    if(!soundState.on) return;
+    const ac = actx();
+    for(let i=0;i<6;i++){
+      const delay = i*0.18 + Math.random()*0.1;
+      tone(3600+Math.random()*900, 0.045, 'sine', 0.025, delay);
+      tone(3200+Math.random()*700, 0.035, 'sine', 0.018, delay+0.06);
+    }
+    tone(110, 1.4, 'sine', 0.035, 0);
+    tone(165, 1.6, 'sine', 0.025, 0.05);
+  }
+
+  startBtn.addEventListener('click', ()=>{
+    if(startBtn.disabled) return;
+    actx();
+    nightAmbience();
+    sfx('success');
+    splash.classList.add('hide');
+    setTimeout(()=>{ splash.style.display='none'; }, 750);
+  });
+})();
+
+/* ===================== AMBIENT FIREFLIES ===================== */
+const ambientLayer = document.getElementById('ambientLayer');
+for(let i=0;i<12;i++){
+  const d = document.createElement('div');
+  d.className='ambient-firefly';
+  d.style.top = (Math.random()*100)+'%';
+  d.style.left = (Math.random()*100)+'%';
+  d.style.animationDuration = (4+Math.random()*4)+'s, '+(6+Math.random()*6)+'s';
+  d.style.animationDelay = (Math.random()*5)+'s, '+(Math.random()*5)+'s';
+  d.style.setProperty('--dx',(Math.random()*60-30)+'px');
+  d.style.setProperty('--dy',(Math.random()*40-20)+'px');
+  ambientLayer.appendChild(d);
+}
+
+/* ===================== TABS ===================== */
+const tabButtons = document.querySelectorAll('.tab-btn');
+const panels = document.querySelectorAll('.panel');
+function switchTab(name){
+  tabButtons.forEach(b=>b.classList.toggle('active', b.dataset.tab===name));
+  panels.forEach(p=>p.classList.toggle('active', p.id===name));
+}
+tabButtons.forEach(b=>b.addEventListener('click', ()=>{
+  sfx('tab');
+  switchTab(b.dataset.tab);
+  if(b.dataset.tab==='simulasi'){
+    playNightAmbience();
+    if(window._refreshFireflyScene) window._refreshFireflyScene();
+  }
+}));
+
+/* Subtle night ambience — one-shot soft cricket/frog texture */
+function playNightAmbience(){
+  if(!soundState.on) return;
+  try{
+    const ac = actx();
+    const t = ac.currentTime;
+    // Soft bass hum (pond frogs)
+    [100,130,155].forEach((f,i)=>{
+      tone(f, 1.2, 'sine', 0.018, i*0.22);
+    });
+    // High-pitched cricket shimmer
+    for(let i=0;i<6;i++){
+      tone(4200+Math.random()*800, 0.04, 'sine', 0.012, 0.05+i*0.12+Math.random()*0.08);
+    }
+  }catch(e){}
+}
+
+/* ===================== TEORI ===================== */
+const teoriData = {
+  pu:{title:'Pernyataan Umum / Klasifikasi', text:'Bagian pembuka berisi definisi dan klasifikasi umum objek. Contoh: "Kunang-kunang adalah serangga kecil dari famili Lampyridae yang mampu menghasilkan cahaya melalui proses bioluminesensi."'},
+  db:{title:'Deskripsi Bagian', text:'Memaparkan ciri fisik, perilaku, dan bagian objek secara rinci. Contoh: "Tubuh kunang-kunang dewasa berukuran sekitar 1–2,5 cm dengan bagian perut yang mengandung organ penghasil cahaya."'},
+  dm:{title:'Deskripsi Manfaat / Simpulan', text:'Menjelaskan manfaat, fungsi, atau simpulan terkait objek. Contoh: "Keberadaan kunang-kunang dapat menjadi indikator bahwa lingkungan tersebut masih bersih dan minim polusi."'},
+  def:{title:'Kalimat Definisi', text:'Kalimat yang menjelaskan makna suatu istilah, biasanya memuat kata "adalah" atau "merupakan". Contoh: "Kunang-kunang adalah serangga kecil dari famili Lampyridae."'},
+  klas:{title:'Kata Kerja Relasional', text:'Kata kerja yang menghubungkan subjek dengan keterangannya, seperti "adalah", "merupakan", "termasuk". Contoh: "Kunang-kunang termasuk dalam ordo Coleoptera."'},
+  konj:{title:'Konjungsi', text:'Kata penghubung antarkalimat atau antarbagian, seperti "selain itu", "oleh karena itu". Contoh: "Oleh karena itu, kelestarian kunang-kunang perlu dijaga."'},
+  istilah:{title:'Istilah Ilmiah', text:'Penggunaan istilah khusus bidang ilmu, seperti "bioluminesensi", "Lampyridae", "fotosit". Contoh: "Cahaya dihasilkan melalui reaksi kimia di organ fotosit."'},
+  kompleks:{title:'Kalimat Kompleks', text:'Kalimat yang memuat lebih dari satu peristiwa/keadaan, dihubungkan oleh konjungsi. Contoh: "Kunang-kunang jantan terbang sambil mengeluarkan kedipan cahaya untuk menarik perhatian betina."'}
+};
+document.querySelectorAll('[data-info]').forEach(el=>{
+  el.addEventListener('click', ()=>{
+    sfx('click');
+    const d = teoriData[el.dataset.info];
+    document.getElementById('contohTitle').textContent = d.title;
+    document.getElementById('contohText').textContent = d.text;
+    document.querySelectorAll('[data-info]').forEach(x=>x.classList.remove('active-info'));
+    el.classList.add('active-info');
+  });
+});
+
+/* ===================== PROSEDUR ===================== */
+const prosedurData = {
+  o1:'Persiapan: tentukan lokasi (rerumputan/semak dekat sumber air, minim cahaya buatan) dan waktu pengamatan (pukul 18.30–20.00). Siapkan senter bercahaya merah, alat tulis, stopwatch, dan kamera.',
+  o2:'Pengamatan awal: amati waktu pertama kunang-kunang muncul, serta kondisi lingkungan seperti suhu udara, kelembapan, dan intensitas cahaya bulan.',
+  o3:'Pencatatan data: hitung jumlah kunang-kunang yang teramati, catat pola kedipan (warna, kecepatan, interval), serta perilaku terbangnya.',
+  o4:'Dokumentasi: ambil foto/video tanpa lampu kilat, lalu catat karakteristik habitat seperti jenis vegetasi, jarak ke sumber air, dan ketinggian tempat.',
+  p1:'Klasifikasikan seluruh data hasil observasi ke dalam tiga bagian struktur teks LHO: pernyataan umum, deskripsi bagian, dan deskripsi manfaat.',
+  p2:'Tulis bagian Pernyataan Umum berisi definisi dan klasifikasi umum kunang-kunang, misalnya famili dan ciri khasnya sebagai serangga bercahaya.',
+  p3:'Tulis bagian Deskripsi Bagian berdasarkan data lapangan: ciri fisik, pola kedipan, perilaku, dan habitat kunang-kunang.',
+  p4:'Tulis bagian Deskripsi Manfaat/Simpulan yang mengaitkan keberadaan kunang-kunang dengan fungsi ekologis dan ajakan pelestarian lingkungan.'
+};
+document.querySelectorAll('.step-btn').forEach(el=>{
+  el.addEventListener('click', ()=>{
+    sfx('click');
+    document.querySelectorAll('.step-btn').forEach(x=>x.classList.remove('active'));
+    el.classList.add('active');
+    document.getElementById('prosedurDetail').textContent = prosedurData[el.dataset.step];
+  });
+});
+
+/* ===================== SIMULASI: subtabs ===================== */
+document.querySelectorAll('.subtab-btn').forEach(b=>{
+  b.addEventListener('click', ()=>{
+    sfx('click');
+    document.querySelectorAll('.subtab-btn').forEach(x=>x.classList.remove('active'));
+    b.classList.add('active');
+    document.querySelectorAll('.subview').forEach(v=>v.classList.remove('active'));
+    document.getElementById(b.dataset.sub).classList.add('active');
+  });
+});
+
+/* ===================== SIMULASI: INTERACTIVE LAB ENGINE ===================== */
+(function(){
+  const sceneEl   = document.getElementById('obsScene');
+  const moonEl    = document.getElementById('moonEl');
+  const sunEl     = document.getElementById('sunEl');
+  const riverEl   = document.getElementById('riverEl');
+  const fogEl     = document.getElementById('fogEl');
+  const pollEl    = document.getElementById('pollEl');
+  const hintEl    = document.getElementById('obsHint');
+  const logEl     = document.getElementById('obsLog');
+  const startBtn  = document.getElementById('startObs');
+  const catatBtn  = document.getElementById('catatBtn');
+  const resetObsBtn = document.getElementById('resetObsBtn');
+  const tooltip   = document.getElementById('ffTooltip');
+  const canvas    = document.getElementById('ffCanvas');
+  const ctx       = canvas.getContext('2d');
+
+  /* ---- Lab state ---- */
+  const state = {
+    lokasi: 'sungai',
+    alat: new Set(),
+    suhu: 24,
+    cahaya: 10,
+    air: 85,
+    polusi: 10,
+    vegetasi: 75,
+    running: false,
+    obsInterval: null,
+    logCount: 0,
+  };
+
+  const lokasiConfig = {
+    sungai: { hint:'Tepi Sungai Citatih · pukul 18.30', hasRiver:true,  basePop:14, polusiBonus:0 },
+    sawah:  { hint:'Tepi Sawah · pukul 19.00',          hasRiver:false, basePop:11, polusiBonus:-1 },
+    hutan:  { hint:'Tepi Hutan Bambu · pukul 18.45',    hasRiver:false, basePop:18, polusiBonus:2  },
+    kota:   { hint:'Pinggir Kota · pukul 19.15',        hasRiver:false, basePop:4,  polusiBonus:-4 },
+  };
+
+  /* =========================================================
+     CANVAS FIREFLY FLIGHT ENGINE
+     Setiap kunang-kunang punya:
+       - posisi (x,y) dalam koordinat canvas
+       - kecepatan (vx,vy)
+       - arah target (steers smoothly toward it)
+       - siklus blink (phase, period, glowing flag)
+       - ukuran & warna
+     Loop rAF menggerakkan & menggambar semua kunang-kunang.
+  ========================================================= */
+  let fireflies = [];
+  let animId = null;
+  let canvasW = 1, canvasH = 1;
+
+  function resizeCanvas(){
+    const rect = sceneEl.getBoundingClientRect();
+    canvas.width  = rect.width  || sceneEl.offsetWidth  || 600;
+    canvas.height = rect.height || sceneEl.offsetHeight || 230;
+    canvasW = canvas.width;
+    canvasH = canvas.height;
+  }
+
+  /* Kondisi ekosistem dianggap ideal (semua badge hijau) jika:
+     air bersih, polusi cahaya rendah (gelap ideal), vegetasi lebat, suhu ideal */
+  function isEcoIdeal(){
+    return state.air >= 70 &&
+           state.polusi <= 30 &&
+           state.vegetasi >= 60 &&
+           state.suhu >= 20 && state.suhu <= 30;
+  }
+
+  function calcFireflyCount(){
+    const cfg = lokasiConfig[state.lokasi];
+    let base = cfg.basePop;
+    const suhuFactor   = Math.max(0, 1 - Math.abs(state.suhu - 25) / 12);
+    const cahayaFactor = state.cahaya / 100;
+    const airFactor    = state.air / 100;
+    const polusiPenalty = state.polusi / 100;
+    const vegFactor    = (50 + state.vegetasi * 0.5) / 100;
+    let count = Math.round(
+      base * suhuFactor * cahayaFactor * airFactor *
+      (1 - polusiPenalty * 0.82) * vegFactor + cfg.polusiBonus
+    );
+    /* Bonus populasi besar saat seluruh status ekosistem ideal (hijau) */
+    if(isEcoIdeal()){
+      count = Math.round(count * 1.8) + 8;
+    }
+    return Math.max(0, Math.min(40, count));
+  }
+
+  function fireflyBaseColor(){
+    if(state.polusi > 70) return { r:212, g:196, b:74 };
+    if(state.polusi > 40) return { r:201, g:224, b:80 };
+    return { r:215, g:255, b:79 };
+  }
+
+  /* Speed scale from temperature: 22-28°C is optimal */
+  function speedScale(){
+    const s = Math.max(0.35, 1 - Math.abs(state.suhu - 25) / 13);
+    return s;
+  }
+
+  /* Blink period — inversely correlated with temp (within range) */
+  function blinkPeriod(){
+    const base = 2200 + Math.random() * 2800; // ms
+    const sf = speedScale();
+    return base / Math.max(0.4, sf);
+  }
+
+  function createFirefly(){
+    const sp = speedScale();
+    const baseSpd = (0.25 + Math.random() * 0.55) * sp;
+    const angle = Math.random() * Math.PI * 2;
+    /* restrict spawn to sky area (top 80% of canvas) */
+    const spawnY = (0.12 + Math.random() * 0.62) * canvasH;
+    const spawnX = (0.04 + Math.random() * 0.92) * canvasW;
+    const period = blinkPeriod();
+    const c = fireflyBaseColor();
+    const brightness = 0.75 + Math.random() * 0.5;
+    return {
+      x: spawnX,
+      y: spawnY,
+      vx: Math.cos(angle) * baseSpd,
+      vy: Math.sin(angle) * baseSpd * 0.6,
+      speed: baseSpd,
+      /* steering: random target direction changes */
+      targetAngle: angle,
+      angleTurnRate: (0.01 + Math.random() * 0.025),
+      nextTurnAt: performance.now() + 800 + Math.random() * 3000,
+      /* blink */
+      blinkPhase: Math.random() * period,
+      blinkPeriod: period,
+      glowIntensity: 0,
+      isGlowing: false,
+      /* visual */
+      size: (state.alat.has('kaca') ? 5.5 : 3.5) + Math.random() * 2,
+      color: { r:c.r, g:c.g, b:c.b },
+      brightness,
+      /* hover detection */
+      hovered: false,
+    };
+  }
+
+  function rebuildFireflies(){
+    const n = calcFireflyCount();
+    resizeCanvas();
+    if(fireflies.length > n){
+      /* ekosistem memburuk: kurangi populasi secara halus, sisa tetap terbang */
+      fireflies.length = n;
+    } else if(fireflies.length < n){
+      /* ekosistem membaik: tambah kunang-kunang baru tanpa mengganggu yang sudah ada */
+      const toAdd = n - fireflies.length;
+      for(let i = 0; i < toAdd; i++) fireflies.push(createFirefly());
+    }
+    /* sinkronkan warna cahaya (terkait polusi) ke seluruh populasi yang sedang terbang */
+    const c = fireflyBaseColor();
+    for(const ff of fireflies) ff.color = { r:c.r, g:c.g, b:c.b };
+  }
+
+  const TWO_PI = Math.PI * 2;
+
+  function tickFireflies(now, dt){
+    const sp = speedScale();
+    const maxSpd = 1.2 * sp;
+    const polusiAlpha = state.polusi / 100; // reduces glow when polluted
+
+    for(const ff of fireflies){
+      /* --- steering: smoothly turn toward target direction --- */
+      if(now >= ff.nextTurnAt){
+        ff.targetAngle = Math.random() * TWO_PI;
+        ff.nextTurnAt = now + 1000 + Math.random() * 3500;
+      }
+      let curAngle = Math.atan2(ff.vy, ff.vx);
+      let diff = ff.targetAngle - curAngle;
+      /* wrap diff to [-PI, PI] */
+      while(diff > Math.PI)  diff -= TWO_PI;
+      while(diff < -Math.PI) diff += TWO_PI;
+      const turn = Math.sign(diff) * Math.min(Math.abs(diff), ff.angleTurnRate * dt);
+      curAngle += turn;
+
+      const spd = Math.min(maxSpd, ff.speed * sp + Math.random() * 0.05);
+      ff.vx = Math.cos(curAngle) * spd;
+      ff.vy = Math.sin(curAngle) * spd * 0.55; /* vertical movement dampened */
+
+      /* --- position update --- */
+      ff.x += ff.vx * dt;
+      ff.y += ff.vy * dt;
+
+      /* --- boundary bounce (soft) --- */
+      const marginX = canvasW * 0.04, marginY = canvasH * 0.05;
+      const maxY = canvasH * 0.82; /* don't fly into ground */
+      if(ff.x < marginX)  { ff.x = marginX;  ff.vx =  Math.abs(ff.vx); ff.targetAngle = Math.random() * Math.PI - Math.PI/2; }
+      if(ff.x > canvasW - marginX){ ff.x = canvasW - marginX; ff.vx = -Math.abs(ff.vx); ff.targetAngle = Math.PI + Math.random() * Math.PI - Math.PI/2; }
+      if(ff.y < marginY)  { ff.y = marginY;  ff.vy =  Math.abs(ff.vy); }
+      if(ff.y > maxY)     { ff.y = maxY;     ff.vy = -Math.abs(ff.vy); }
+
+      /* --- blink cycle --- */
+      ff.blinkPhase += dt;
+      if(ff.blinkPhase >= ff.blinkPeriod) ff.blinkPhase -= ff.blinkPeriod;
+      /* glow shape: rise quickly at 30%, peak at 50%, fade at 75%, dark rest */
+      const t = ff.blinkPhase / ff.blinkPeriod;
+      let glow = 0;
+      if(t >= 0.28 && t < 0.78){
+        const u = (t - 0.28) / 0.50;
+        glow = Math.sin(u * Math.PI); /* 0→1→0 */
+      }
+      /* polusi reduces glow brightness */
+      ff.glowIntensity = glow * (1 - polusiAlpha * 0.7) * ff.brightness;
+    }
+  }
+
+  function drawFireflies(){
+    ctx.clearRect(0, 0, canvasW, canvasH);
+
+    /* if daytime: barely visible */
+    const isDark = state.cahaya > 50;
+    if(!isDark){
+      /* faint dots, no glow */
+      for(const ff of fireflies){
+        ctx.beginPath();
+        ctx.arc(ff.x, ff.y, ff.size * 0.4, 0, TWO_PI);
+        ctx.fillStyle = 'rgba(200,230,100,0.06)';
+        ctx.fill();
+      }
+      return;
+    }
+
+    for(const ff of fireflies){
+      const gi = ff.glowIntensity;
+      if(gi < 0.02) {
+        /* Dark phase: tiny invisible dot */
+        continue;
+      }
+      const {r,g,b} = ff.color;
+      const alpha = gi;
+      const glowR = ff.size * (1 + gi * 3.5);
+
+      /* outer glow */
+      const grad = ctx.createRadialGradient(ff.x, ff.y, 0, ff.x, ff.y, glowR * 2.8);
+      grad.addColorStop(0,   `rgba(${r},${g},${b},${(alpha * 0.55).toFixed(3)})`);
+      grad.addColorStop(0.35,`rgba(${r},${g},${b},${(alpha * 0.28).toFixed(3)})`);
+      grad.addColorStop(1,   `rgba(${r},${g},${b},0)`);
+      ctx.beginPath();
+      ctx.arc(ff.x, ff.y, glowR * 2.8, 0, TWO_PI);
+      ctx.fillStyle = grad;
+      ctx.fill();
+
+      /* core bright dot */
+      const core = ctx.createRadialGradient(ff.x, ff.y, 0, ff.x, ff.y, ff.size * (0.8 + gi * 1.2));
+      core.addColorStop(0,   `rgba(255,255,240,${(alpha * 0.95).toFixed(3)})`);
+      core.addColorStop(0.5, `rgba(${r},${g},${b},${(alpha * 0.85).toFixed(3)})`);
+      core.addColorStop(1,   `rgba(${r},${g},${b},0)`);
+      ctx.beginPath();
+      ctx.arc(ff.x, ff.y, ff.size * (0.8 + gi * 1.2), 0, TWO_PI);
+      ctx.fillStyle = core;
+      ctx.fill();
+    }
+  }
+
+  let lastTime = 0;
+  function loop(now){
+    const dt = Math.min(now - lastTime, 50); /* cap dt to 50ms */
+    lastTime = now;
+    tickFireflies(now, dt);
+    drawFireflies();
+    animId = requestAnimationFrame(loop);
+  }
+
+  function startLoop(){
+    if(animId) cancelAnimationFrame(animId);
+    lastTime = performance.now();
+    animId = requestAnimationFrame(loop);
+  }
+  function stopLoop(){
+    if(animId){ cancelAnimationFrame(animId); animId = null; }
+    ctx.clearRect(0,0,canvasW,canvasH);
+  }
+
+  /* Hover detection on canvas */
+  canvas.style.pointerEvents = 'auto';
+  canvas.addEventListener('mousemove', e=>{
+    const rect = canvas.getBoundingClientRect();
+    const mx = (e.clientX - rect.left) * (canvasW / rect.width);
+    const my = (e.clientY - rect.top)  * (canvasH / rect.height);
+    let hit = null;
+    for(const ff of fireflies){
+      const dx = ff.x - mx, dy = ff.y - my;
+      if(dx*dx + dy*dy < (ff.size * 5) ** 2){ hit = ff; break; }
+    }
+    if(hit && hit.glowIntensity > 0.05){
+      const facts = [
+        'Jantan mencari pasangan','Betina menunggu di daun',
+        'Bioluminesensi aktif','Interval kedipan ±2 detik',
+        'Pola sinkron kelompok','Mencari mangsa kecil',
+        'Fase dewasa imago','Menggunakan luciferin',
+        'Cahaya dingin (cold light)','Hidup 2–4 minggu',
+      ];
+      tooltip.textContent = facts[Math.floor(Math.random() * facts.length)];
+      const pctX = (hit.x / canvasW * 100).toFixed(1) + '%';
+      const pctY = (hit.y / canvasH * 100).toFixed(1) + '%';
+      tooltip.style.left = pctX;
+      tooltip.style.top  = pctY;
+      tooltip.style.opacity = '1';
+    } else {
+      tooltip.style.opacity = '0';
+    }
+  });
+  canvas.addEventListener('mouseleave', ()=>{ tooltip.style.opacity='0'; });
+
+  /* ---- SCENE UPDATE ---- */
+  function updateScene(){
+    resizeCanvas();
+    rebuildFireflies();
+    startLoop();
+
+    const isDark = state.cahaya > 50;
+    sceneEl.classList.toggle('daytime', !isDark);
+    moonEl.style.opacity  = isDark ? '1' : '0';
+    sunEl.style.display   = !isDark ? 'block' : 'none';
+    sunEl.style.opacity   = !isDark ? '1'     : '0';
+
+    sceneEl.classList.toggle('has-river', lokasiConfig[state.lokasi].hasRiver);
+
+    const foggy = state.suhu < 18 && state.vegetasi > 60;
+    sceneEl.classList.toggle('foggy', foggy);
+    sceneEl.classList.toggle('polluted', state.polusi > 60);
+
+    hintEl.textContent = lokasiConfig[state.lokasi].hint +
+      (state.alat.size ? ' · Alat: ' + [...state.alat].join(', ') : '');
+
+    updateEcoBadges();
+  }
+
+  /* Handle resize */
+  const ro = new ResizeObserver(()=>{
+    resizeCanvas();
+    rebuildFireflies();
+  });
+  ro.observe(sceneEl);
+
+  /* ---- ECO BADGES ---- */
+  function updateEcoBadges(){
+    const $ = id => document.getElementById(id);
+    function badge(el, val, okThr, warnThr, okTxt, warnTxt, badTxt, invert){
+      let status;
+      if(invert){ status = val<=okThr?'ok': val<=warnThr?'warn':'bad'; }
+      else       { status = val>=okThr?'ok': val>=warnThr?'warn':'bad'; }
+      el.className='eco-badge '+status;
+      el.textContent = status==='ok'?okTxt : status==='warn'?warnTxt : badTxt;
+    }
+    badge($('eco-air'),   state.air,     70,40,'💧 Air Bersih','💧 Air Sedang','💧 Air Kotor',false);
+    badge($('eco-polusi'),state.polusi,  30,60,'💡 Gelap Ideal','💡 Polusi Sedang','💡 Polusi Tinggi',true);
+    badge($('eco-veg'),   state.vegetasi,60,30,'🌿 Vegetasi Lebat','🌿 Vegetasi Sedang','🌿 Vegetasi Jarang',false);
+    const suhuOk   = state.suhu>=20 && state.suhu<=30;
+    const suhuWarn = state.suhu>=16 && state.suhu<=35;
+    $('eco-suhu').className='eco-badge '+(suhuOk?'ok':suhuWarn?'warn':'bad');
+    $('eco-suhu').textContent='🌡️ '+(suhuOk?'Suhu Ideal':suhuWarn?'Suhu Sedang':'Suhu Ekstrem');
+  }
+
+  /* ---- LOGGING ---- */
+  let simClock = 18*60+30;
+  function addLog(msg, type=''){
+    state.logCount++;
+    const h = Math.floor(simClock/60).toString().padStart(2,'0');
+    const m = (simClock%60).toString().padStart(2,'0');
+    const line = document.createElement('div');
+    line.className='log-line'+(type?' '+type:'');
+    line.innerHTML=`<span class="log-time">[${h}.${m}]</span><span class="log-msg">${msg}</span>`;
+    logEl.appendChild(line);
+    logEl.scrollTop = logEl.scrollHeight;
+    simClock += 5 + Math.floor(Math.random()*10);
+  }
+
+  function clearLog(){
+    logEl.innerHTML='';
+    simClock = 18*60+30;
+    addLog('Lab siap. Atur kondisi ekosistem, lalu klik ▶ Mulai.');
+  }
+
+  /* ---- LOKASI SETTER ---- */
+  window.setLokasi = function(btn){
+    sfx('click');
+    document.querySelectorAll('[data-loc]').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    state.lokasi = btn.dataset.loc;
+    updateScene();
+    addLog(`Lokasi dipindah ke: ${btn.textContent.trim()}`);
+  };
+
+  /* ---- ALAT TOGGLER ---- */
+  window.toggleAlat = function(btn){
+    sfx('click');
+    const tool = btn.dataset.tool;
+    if(state.alat.has(tool)){
+      state.alat.delete(tool);
+      btn.classList.remove('equipped');
+      addLog(`Alat dilepas: ${btn.textContent.trim()}`);
+    } else {
+      if(state.alat.size >= 4){
+        addLog('⚠ Maksimal 4 alat dipilih. Lepas salah satu dulu.','warn');
+        sfx('wrong'); return;
+      }
+      state.alat.add(tool);
+      btn.classList.add('equipped');
+      addLog(`Alat dipilih: ${btn.textContent.trim()}`,'good');
+    }
+    updateScene();
+  };
+
+  /* ---- SLIDERS ---- */
+  window.updateSuhu = function(el){
+    state.suhu = +el.value;
+    document.getElementById('suhuVal').textContent = state.suhu+'°C';
+    updateScene();
+  };
+
+  window.updateCahaya = function(el){
+    state.cahaya = +el.value;
+    const lvl = state.cahaya;
+    const label = lvl<20?'Sangat Gelap ●●●●●':lvl<40?'Gelap ●●●●':lvl<60?'Remang ●●●':lvl<80?'Terang ●●':'Sangat Terang ●';
+    document.getElementById('cahayaVal').textContent = label;
+    updateScene();
+  };
+
+  window.updateEko = function(){
+    state.air      = +document.getElementById('airSlider').value;
+    state.polusi   = +document.getElementById('polusiSlider').value;
+    state.vegetasi = +document.getElementById('vegetasiSlider').value;
+    const airLbl  = state.air>70?'Bersih':state.air>40?'Sedang':'Tercemar';
+    const polLbl  = state.polusi<30?'Rendah':state.polusi<65?'Sedang':'Tinggi';
+    const vegLbl  = state.vegetasi>65?'Lebat':state.vegetasi>35?'Sedang':'Jarang';
+    document.getElementById('airVal').textContent      = airLbl;
+    document.getElementById('polusiVal').textContent   = polLbl;
+    document.getElementById('vegetasiVal').textContent = vegLbl;
+    updateScene();
+  };
+
+  /* ---- RUN SIMULATION ---- */
+  let obsRunning = false;
+  let tickCount  = 0;
+  let ffCountAtCatat = 0;
+
+  startBtn.addEventListener('click', ()=>{
+    if(!state.alat.has('senter') && !obsRunning){
+      addLog('⚠ Kamu perlu membawa Senter sebelum memulai pengamatan malam hari!','warn');
+      sfx('wrong'); return;
+    }
+    obsRunning = !obsRunning;
+    sceneEl.classList.toggle('running', obsRunning);
+    if(obsRunning){
+      sfx('start');
+      startBtn.textContent='■ Hentikan';
+      catatBtn.disabled = false;
+      tickCount = 0;
+      addLog('Pengamatan dimulai. Kunang-kunang mulai terlihat...','good');
+      if(state.alat.has('termometer')) addLog(`🌡️ Suhu tercatat: ${state.suhu}°C`);
+      if(state.alat.has('stopwatch'))  addLog('⏱️ Stopwatch aktif — mengukur interval kedipan...');
+
+      state.obsInterval = setInterval(()=>{
+        tickCount++;
+        const n = calcFireflyCount();
+        ffCountAtCatat = n;
+        if(tickCount===2) addLog(`👁️ Terdeteksi ±${n} ekor kunang-kunang di sekitar lokasi.`+(n===0?' (kondisi kurang ideal)':''), n>0?'good':'warn');
+        if(tickCount===4 && state.alat.has('kamera')) addLog('📷 Foto diambil — dokumentasi pola kedipan berhasil.','good');
+        if(tickCount===5 && state.polusi>60)           addLog('⚠ Polusi cahaya tinggi — kunang-kunang sulit terlihat.','warn');
+        if(tickCount===6 && n<3)                       addLog('⚠ Populasi sangat rendah. Coba perbaiki kondisi ekosistem!','warn');
+        if(tickCount===6 && isEcoIdeal())              addLog('🌟 Semua kondisi ekosistem ideal — populasi kunang-kunang melimpah!','good');
+        else if(tickCount===6 && n>=10)                addLog('✅ Populasi optimal — ekosistem dalam kondisi baik!','good');
+        if(tickCount>8)                                clearInterval(state.obsInterval);
+      }, 1200);
+    } else {
+      sfx('stop');
+      clearInterval(state.obsInterval);
+      startBtn.textContent='▶ Mulai Pengamatan';
+      addLog('Pengamatan dihentikan.');
+    }
+  });
+
+  /* ---- CATAT DATA ---- */
+  let lastObsText = '';
+  catatBtn.addEventListener('click', ()=>{
+    sfx('data');
+    const n = ffCountAtCatat || calcFireflyCount();
+    const cfg = lokasiConfig[state.lokasi];
+
+    const waktuOpt=['18.45–19.10','19.00–19.30','19.15–19.45','19.30–20.00'];
+    const polaOpt = n>8
+      ? ['berkedip cepat dan berirama (±2 kali/detik)','berkedip sinkron secara berkelompok']
+      : n>3
+      ? ['berkedip lambat dan stabil (±1 kali/3 detik)','berkedip tidak beraturan']
+      : ['jarang berkedip, redup dan terisolasi'];
+    const warna = state.polusi<35?'kuning kehijauan':state.polusi<65?'kuning pucat':'kuning kecokelatan (redup)';
+    const w = waktuOpt[Math.floor(Math.random()*waktuOpt.length)];
+    const p = polaOpt[Math.floor(Math.random()*polaOpt.length)];
+    const alatList = state.alat.size ? [...state.alat].join(', ') : 'tidak ada';
+    const kondisi = [
+      `Suhu: ${state.suhu}°C`,
+      `Kualitas air: ${state.air>70?'bersih':state.air>40?'sedang':'tercemar'}`,
+      `Polusi cahaya: ${state.polusi<30?'rendah':state.polusi<65?'sedang':'tinggi'}`,
+      `Vegetasi: ${state.vegetasi>65?'lebat':state.vegetasi>35?'sedang':'jarang'}`,
+    ].join('; ');
+    const lokasiNames = {sungai:'Tepi Sungai',sawah:'Tepi Sawah',hutan:'Tepi Hutan',kota:'Pinggir Kota'};
+
+    lastObsText = `Lokasi: ${lokasiNames[state.lokasi]}. `
+                + `Alat: ${alatList}. `
+                + `Jumlah kunang-kunang teramati: ±${n} ekor. `
+                + `Waktu paling aktif: pukul ${w}. `
+                + `Pola kedipan: ${p}. `
+                + `Warna cahaya: ${warna}. `
+                + `Kondisi lingkungan — ${kondisi}.`;
+
+    document.getElementById('obsResult').innerHTML =
+      `<b>Lokasi:</b> ${lokasiNames[state.lokasi]}<br>`+
+      `<b>Alat digunakan:</b> ${alatList}<br>`+
+      `<b>Jumlah:</b> ±${n} ekor<br>`+
+      `<b>Waktu aktif:</b> ${w}<br>`+
+      `<b>Pola kedipan:</b> ${p}<br>`+
+      `<b>Warna cahaya:</b> ${warna}<br>`+
+      `<b>Kondisi:</b> ${kondisi}`;
+
+    document.getElementById('obsDataWrap').style.display = 'flex';
+    document.getElementById('obsDataWrap').style.flexDirection = 'column';
+    addLog('📋 Data lapangan berhasil dicatat!','good');
+    if(state.alat.has('catat')) addLog('📓 Buku catatan digunakan — data lebih lengkap.','good');
+  });
+
+  document.getElementById('useInLkpd').addEventListener('click', ()=>{
+    sfx('click');
+    document.getElementById('lkpd-q1').value = lastObsText;
+    document.querySelectorAll('.tab-btn').forEach(b=>b.classList.toggle('active', b.dataset.tab==='lkpd'));
+    document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active', p.id==='lkpd'));
+  });
+
+  /* ---- RESET LAB ---- */
+  function resetLab(){
+    sfx('reset');
+    obsRunning = false;
+    clearInterval(state.obsInterval);
+    sceneEl.classList.remove('running');
+    startBtn.textContent='▶ Mulai Pengamatan';
+    catatBtn.disabled = true;
+    tickCount = 0; ffCountAtCatat = 0;
+    state.lokasi='sungai'; state.alat.clear();
+    state.suhu=24; state.cahaya=10; state.air=85; state.polusi=10; state.vegetasi=75;
+    document.getElementById('suhuSlider').value=24;
+    document.getElementById('cahayaSlider').value=10;
+    document.getElementById('airSlider').value=85;
+    document.getElementById('polusiSlider').value=10;
+    document.getElementById('vegetasiSlider').value=75;
+    document.getElementById('suhuVal').textContent='24°C';
+    document.getElementById('cahayaVal').textContent='Gelap ●●●●';
+    document.getElementById('airVal').textContent='Bersih';
+    document.getElementById('polusiVal').textContent='Rendah';
+    document.getElementById('vegetasiVal').textContent='Lebat';
+    document.querySelectorAll('[data-loc]').forEach((b,i)=>b.classList.toggle('active',i===0));
+    document.querySelectorAll('[data-tool]').forEach(b=>b.classList.remove('equipped'));
+    document.getElementById('obsDataWrap').style.display='none';
+    clearLog();
+    updateScene();
+  }
+  resetObsBtn.addEventListener('click', resetLab);
+
+  /* ---- INIT ---- */
+  updateScene();
+  updateEcoBadges();
+  startLoop(); /* Always animate even before Mulai pressed */
+
+  window._resetLabObs = resetLab;
+  window._lastObsTextGetter = ()=>lastObsText;
+  window._refreshFireflyScene = function(){ resizeCanvas(); rebuildFireflies(); };
+})();
+
+/* ===================== SIMULASI: latihan struktur ===================== */
+const sentences = [
+  {id:1, text:'Kunang-kunang adalah serangga kecil dari famili Lampyridae yang mampu menghasilkan cahaya melalui proses bioluminesensi.', cat:'pu'},
+  {id:2, text:'Di dunia terdapat lebih dari 2.000 spesies kunang-kunang yang tersebar di daerah tropis dan beriklim sedang.', cat:'pu'},
+  {id:3, text:'Tubuh kunang-kunang dewasa berukuran sekitar 1–2,5 cm dengan bagian perut yang mengandung organ penghasil cahaya.', cat:'db'},
+  {id:4, text:'Kunang-kunang jantan biasanya terbang sambil mengeluarkan kedipan cahaya berirama untuk menarik perhatian betina.', cat:'db'},
+  {id:5, text:'Keberadaan kunang-kunang di suatu wilayah dapat menjadi indikator bahwa lingkungan tersebut masih bersih dan minim polusi.', cat:'dm'},
+  {id:6, text:'Oleh karena itu, kelestarian kunang-kunang perlu dijaga sebagai bagian dari upaya pelestarian lingkungan.', cat:'dm'}
+];
+let selectedCard = null;
+let placedCount = 0;
+const poolEl = document.getElementById('cardPool');
+const scoreEl = document.getElementById('skorStruktur');
+
+function shuffleArr(arr){ return arr.map(v=>({v,r:Math.random()})).sort((a,b)=>a.r-b.r).map(o=>o.v); }
+
+function buildPool(){
+  poolEl.innerHTML='';
+  document.querySelectorAll('.zone-body').forEach(z=>z.innerHTML='');
+  placedCount = 0;
+  selectedCard = null;
+  scoreEl.textContent = `Skor: 0/${sentences.length}`;
+  document.getElementById('strukturSukses').style.display='none';
+  shuffleArr(sentences).forEach(s=>{
+    const card = document.createElement('button');
+    card.className='sentence-card';
+    card.type='button';
+    card.dataset.cat = s.cat;
+    card.textContent = s.text;
+    card.addEventListener('click', ()=> selectCard(card));
+    poolEl.appendChild(card);
+  });
+}
+function selectCard(card){
+  sfx('click');
+  document.querySelectorAll('.sentence-card').forEach(c=>c.classList.remove('selected'));
+  card.classList.add('selected');
+  selectedCard = card;
+}
+document.querySelectorAll('.zone').forEach(zone=>{
+  zone.addEventListener('click', ()=>{
+    if(!selectedCard) return;
+    const body = zone.querySelector('.zone-body');
+    if(selectedCard.dataset.cat === zone.dataset.cat){
+      sfx('correct');
+      body.appendChild(selectedCard);
+      selectedCard.classList.remove('selected');
+      selectedCard.classList.add('placed');
+      selectedCard.disabled = true;
+      placedCount++;
+      scoreEl.textContent = `Skor: ${placedCount}/${sentences.length}`;
+      selectedCard = null;
+      if(placedCount === sentences.length){
+        sfx('success');
+        document.getElementById('strukturSukses').style.display='block';
+      }
+    } else {
+      sfx('wrong');
+      zone.classList.remove('shake'); void zone.offsetWidth; zone.classList.add('shake');
+      setTimeout(()=>zone.classList.remove('shake'),420);
+    }
+  });
+});
+document.getElementById('shuffleStruktur').addEventListener('click', ()=>{ sfx('click'); buildPool(); });
+buildPool();
+
+/* ===================== LKPD ===================== */
+document.getElementById('printLkpd').addEventListener('click', ()=>{ sfx('click'); window.print(); });
+document.getElementById('resetLkpd').addEventListener('click', ()=>{
+  sfx('reset');
+  document.querySelectorAll('.lkpd-input').forEach(el=>el.value='');
+});
+
+/* ===================== RESET GLOBAL ===================== */
+document.getElementById('resetAll').addEventListener('click', ()=>{
+  sfx('reset');
+  switchTab('teori');
+  document.querySelectorAll('[data-info]').forEach(x=>x.classList.remove('active-info'));
+  document.getElementById('contohTitle').textContent = 'Pilih salah satu kartu struktur atau ciri kebahasaan';
+  document.getElementById('contohText').textContent = 'Klik salah satu kartu struktur teks atau chip ciri kebahasaan di atas untuk melihat penjelasan dan contoh kalimatnya pada teks tentang kunang-kunang.';
+  document.querySelectorAll('.step-btn').forEach(x=>x.classList.remove('active'));
+  document.getElementById('prosedurDetail').textContent = 'Klik salah satu nomor langkah di atas untuk melihat penjelasannya.';
+  document.querySelectorAll('.subtab-btn').forEach((b,i)=>b.classList.toggle('active', i===0));
+  document.querySelectorAll('.subview').forEach((v,i)=>v.classList.toggle('active', i===0));
+  if(typeof window._resetLabObs === 'function') window._resetLabObs();
+  buildPool();
+  document.querySelectorAll('.lkpd-input').forEach(el=>el.value='');
+});
+
+/* ===================== REFLEKSI ===================== */
+(function(){
+  const feedbackMsgs = [
+    "Semangat belajarmu luar biasa! Terus eksplorasi dan jadikan setiap pengamatan sebagai petualangan ilmiah.",
+    "Refleksi yang mendalam! Dengan menyadari proses belajarmu, kamu sudah selangkah lebih maju.",
+    "Kamu sudah berani jujur tentang tantangan belajarmu — itu adalah kunci untuk terus berkembang!",
+    "Terima kasih telah merefleksikan pengalamanmu. Setiap pertanyaan yang kamu ajukan membuat ilmu makin bermakna.",
+    "Luar biasa! Refleksimu menunjukkan bahwa kamu bukan hanya belajar materi, tapi juga belajar tentang dirimu sendiri.",
+  ];
+
+  document.getElementById("submitRfx").addEventListener("click", ()=>{
+    sfx("success");
+    const filled = document.querySelectorAll(".rfx-input");
+    let count = 0;
+    filled.forEach(f=>{ if(f.value.trim()) count++; });
+    const fb = document.getElementById("rfxFeedback");
+    const fbText = document.getElementById("rfxFeedbackText");
+    if(count === 0){
+      sfx("wrong");
+      fbText.textContent = "Isi setidaknya satu pertanyaan refleksi sebelum menyimpan.";
+      fb.style.display = "flex";
+      return;
+    }
+    const msg = feedbackMsgs[Math.floor(Math.random()*feedbackMsgs.length)];
+    fbText.textContent = "Kamu mengisi " + count + " dari 6 pertanyaan. " + msg;
+    fb.style.display = "flex";
+    fb.scrollIntoView({behavior:"smooth", block:"nearest"});
+  });
+
+  document.getElementById("resetRfx").addEventListener("click", ()=>{
+    sfx("reset");
+    document.querySelectorAll(".rfx-input").forEach(f=>f.value="");
+    document.getElementById("rfxFeedback").style.display="none";
+  });
+})();
+
+</script>
+</body>
+</html>
